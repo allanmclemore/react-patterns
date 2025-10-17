@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Label, Input, Field } from '@fluentui/react-components'
 import { useSearchViewStore } from '../../stores/search-view-store'
+import { updateSearchResults } from '../../handlers/update-search-results-handler'
 import './search-bar.scss'
 
 type SearchBarProps = {
@@ -10,7 +11,7 @@ type SearchBarProps = {
 export default function SearchBar({ className }: SearchBarProps) {
   const [currentTerm, setCurrentTerm] = useState('')
   const [validationError, setValidationError] = useState('')
-  const { addSearchTerm, updateSearchResults, searchTerms } = useSearchViewStore()
+  const { addSearchTerm, searchTerms } = useSearchViewStore()
 
   const handleAddTerm = () => {
     const trimmed = currentTerm.trim()

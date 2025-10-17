@@ -2,6 +2,7 @@ import { Tag, TagGroup } from '@fluentui/react-tags'
 import { Button } from '@fluentui/react-components'
 import { DismissCircleRegular } from '@fluentui/react-icons'
 import { useSearchViewStore } from '../../stores/search-view-store'
+import { updateSearchResults } from '../../handlers/update-search-results-handler'
 import './search-tags.scss'
 
 export default function SearchTags() {
@@ -36,10 +37,25 @@ export default function SearchTags() {
             key={term}
             dismissible
             appearance="outline"
-            dismissIcon={{ onClick: (e) => {
+            dismissIcon={{ onClick: async (e) => {
               e.stopPropagation()
               console.log('Dismiss clicked for term:', term)
               removeSearchTerm(term)
+              
+              // Get updated search terms after removal
+              const updatedTerms = useSearchViewStore.getState().searchTerms
+              
+              // Convert to product IDs and update search results
+              const productIds = updatedTerms
+                .map(t => parseInt(t, 10))
+                .filter(id => !isNaN(id))
+              
+              if (productIds.length > 0) {
+                await updateSearchResults(productIds)
+              } else {
+                // Clear results when no tags remain
+                clearSearchResults()
+              }
             }}}
             className="search-tags__tag"
           >

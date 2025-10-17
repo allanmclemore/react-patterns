@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import type { Product } from '../models/product-model'
-import { getProducts } from '../handlers/get-product-handler'
 import { Result } from '../../../shared/models/result'
 
 interface SearchViewStore {
@@ -9,9 +8,9 @@ interface SearchViewStore {
   addSearchTerm: (term: string) => void
   removeSearchTerm: (term: string) => void
   clearSearchTerms: () => void
-  setSearchResults: (results: Product[]) => void
+  setSearchResults: (results: Result<Product[]>) => void
+  setSearchResultsLoading: () => void
   clearSearchResults: () => void
-  updateSearchResults: (ids: number[]) => Promise<void>
 }
 
 export const useSearchViewStore = create<SearchViewStore>((set, get) => ({
@@ -52,30 +51,16 @@ export const useSearchViewStore = create<SearchViewStore>((set, get) => ({
     set({ searchTerms: [] })
   },
 
-  setSearchResults: (results: Product[]) => {
-    set({ searchResults: Result.success(results) })
+  setSearchResults: (results: Result<Product[]>) => {
+    set({ searchResults: results })
+  },
+
+  setSearchResultsLoading: () => {
+    set({ searchResults: Result.loading<Product[]>() })
   },
 
   clearSearchResults: () => {
     set({ searchResults: Result.idle<Product[]>() })
-  },
-
-  updateSearchResults: async (ids: number[]) => {
-    // Set loading state
-    set({ searchResults: Result.loading<Product[]>() })
-    
-    // Fetch products
-    const result = await getProducts(ids)
-    
-    // Update with result (success or failure)
-    set({ searchResults: result })
-    
-    // Log errors if failure
-    if (result.isFailure() && result.Error) {
-      console.error('Failed to fetch products:', result.Error.message)
-      console.error('Details:', result.Error.details)
-      console.error('Error:', result.Error.error)
-    }
   }
 }))
 
