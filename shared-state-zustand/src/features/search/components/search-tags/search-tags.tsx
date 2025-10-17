@@ -20,6 +20,27 @@ export default function SearchTags() {
     clearSearchResults()
   }
 
+  const handleRemoveSearchTerm = async (term: string, e: React.MouseEvent) => {
+    e.stopPropagation()
+    console.log('Dismiss clicked for term:', term)
+    removeSearchTerm(term)
+    
+    // Get updated search terms after removal
+    const updatedTerms = useSearchViewStore.getState().searchTerms
+    
+    // Convert to product IDs and update search results
+    const productIds = updatedTerms
+      .map(t => parseInt(t, 10))
+      .filter(id => !isNaN(id))
+    
+    if (productIds.length > 0) {
+      await updateSearchResults(productIds)
+    } else {
+      // Clear results when no tags remain
+      clearSearchResults()
+    }
+  }
+
   return (
     <div className="search-tags">
       <Button
@@ -37,26 +58,7 @@ export default function SearchTags() {
             key={term}
             dismissible
             appearance="outline"
-            dismissIcon={{ onClick: async (e) => {
-              e.stopPropagation()
-              console.log('Dismiss clicked for term:', term)
-              removeSearchTerm(term)
-              
-              // Get updated search terms after removal
-              const updatedTerms = useSearchViewStore.getState().searchTerms
-              
-              // Convert to product IDs and update search results
-              const productIds = updatedTerms
-                .map(t => parseInt(t, 10))
-                .filter(id => !isNaN(id))
-              
-              if (productIds.length > 0) {
-                await updateSearchResults(productIds)
-              } else {
-                // Clear results when no tags remain
-                clearSearchResults()
-              }
-            }}}
+            dismissIcon={{ onClick: (e) => handleRemoveSearchTerm(term, e) }}
             className="search-tags__tag"
           >
             {term.toLowerCase()}
