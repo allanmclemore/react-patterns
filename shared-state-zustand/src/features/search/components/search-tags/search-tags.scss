@@ -1,0 +1,63 @@
+.search-tags {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  &__clear-button {
+    flex-shrink: 0;
+    margin-top: 2px; // Align with tags
+  }
+
+  // Style the TagGroup container
+  .fui-TagGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1;
+  }
+
+  // Style individual tags to match the reference image
+  &__tag {
+    background-color: #add8e6 !important; // Light blue background
+    border: none !important;
+    border-radius: 8px !important;
+    color: #000 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    padding: 8px 12px !important;
+    text-transform: lowercase !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+    display: flex !important;
+    flex-direction: row-reverse !important; // Reverse the order to put dismiss button on left
+
+    // Style the dismiss button (X icon)
+    .fui-Tag__dismiss {
+      color: #000 !important;
+      background-color: transparent !important;
+      border-radius: 50% !important;
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      padding: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 8px !important; // Changed from margin-left to margin-right
+      order: -1 !important; // Ensure it appears first
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.1) !important;
+      }
+
+      .fui-Button__icon {
+        font-size: 12px !important;
+      }
+    }
+
+    // Remove default focus styles
+    &:focus,
+    &:focus-visible {
+      outline: none !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+    }
+  }
+}

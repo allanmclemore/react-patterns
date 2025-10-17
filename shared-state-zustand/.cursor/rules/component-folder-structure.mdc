@@ -1,0 +1,59 @@
+# Component Organization Rules
+
+## File Structure
+- All components must be in separate folders
+- Each component folder should contain:
+  - `{folder-name}.tsx` - The component file
+  - `{folder-name}.scss` - The component styles
+
+## Folder Hierarchy
+- All component folders must be located in one of these locations:
+  - `src/features/{feature-name}/` - Feature-specific components
+  - `src/shared/components/` - Shared/reusable components
+- Components can be nested within these hierarchies as needed
+
+## Naming Convention
+- Component folder name should match the component name (kebab-case)
+- Component file: `{folder-name}.tsx`
+- Styles file: `{folder-name}.scss`
+
+## Styling Rules
+- **NO inline styles** in `.tsx` files
+- All component-specific styles must be in the corresponding `.scss` file
+- Use CSS classes and SCSS for all styling
+- Import the SCSS file in the component: `import './{folder-name}.scss'`
+
+## Examples
+```
+src/
+  features/
+    search/
+      search-bar/
+        search-bar.tsx
+        search-bar.scss
+      search-view/
+        search-view.tsx
+        search-view.scss
+    user-profile/
+      user-avatar/
+        user-avatar.tsx
+        user-avatar.scss
+  shared/
+    components/
+      button/
+        button.tsx
+        button.scss
+      modal/
+        modal.tsx
+        modal.scss
+```
+
+## Violations
+- ❌ Inline styles in TSX files
+- ❌ Styles in separate CSS files outside component folder
+- ❌ Multiple components in same folder
+- ❌ Component files not matching folder name
+- ❌ Components outside of `src/features/{feature-name}/` hierarchy or `src/shared/components/` hierarchy. Feature-name folder is top level container folder to nest individual components.
+
+## Enforcement
+Always follow this structure when creating or refactoring components.

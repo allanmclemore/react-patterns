@@ -1,0 +1,44 @@
+# Component Organization Rules
+
+## File Structure
+- All components must be in separate folders
+- Each component folder should contain:
+  - `{folder-name}.tsx` - The component file
+  - `{folder-name}.scss` - The component styles
+
+## Naming Convention
+- Component folder name should match the component name (kebab-case)
+- Component file: `{folder-name}.tsx`
+- Styles file: `{folder-name}.scss`
+
+## Styling Rules
+- **NO inline styles** in `.tsx` files
+- All component-specific styles must be in the corresponding `.scss` file
+- Use CSS classes and SCSS for all styling
+- Import the SCSS file in the component: `import './{folder-name}.scss'`
+
+## Examples
+```
+src/
+  components/
+    search-bar/
+      search-bar.tsx
+      search-bar.scss
+    user-profile/
+      user-profile.tsx
+      user-profile.scss
+  features/
+    search/
+      search-view/
+        search-view.tsx
+        search-view.scss
+```
+
+## Violations
+- ❌ Inline styles in TSX files
+- ❌ Styles in separate CSS files outside component folder
+- ❌ Multiple components in same folder
+- ❌ Component files not matching folder name
+
+## Enforcement
+Always follow this structure when creating or refactoring components.

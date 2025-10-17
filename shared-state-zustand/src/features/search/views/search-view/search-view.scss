@@ -1,0 +1,16 @@
+.search-view {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.search-view__container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  padding-top: 30px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+

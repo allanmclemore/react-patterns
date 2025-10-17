@@ -1,0 +1,68 @@
+.search-bar {
+  // Layout and spacing mirrors the provided mock
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+
+  &__field-group {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 12px;
+  }
+
+  &__label {
+    white-space: nowrap;
+    font-size: 18px;
+    color: #111;
+    background-color: #e5e7eb; // light grey suitable with black text
+    /* Make the label touch the container's top, left, and bottom edges */
+    margin-left: -12px;   /* cancel container left padding */
+    margin-top: -8px;     /* cancel container top padding */
+    margin-bottom: -8px;  /* cancel container bottom padding */
+    padding: 8px 12px;    /* restore comfortable inner spacing */
+    border-radius: 0;     /* remove rounded corners */
+    align-self: stretch;  /* fill vertical space of the row */
+    display: flex;
+    align-items: center;
+  }
+
+  &__input {
+    flex-grow: 1;
+    min-width: 200px;
+    height: 44px;
+    
+    input::placeholder { color: #94a3b8; opacity: 1; }
+    input::-webkit-input-placeholder { color: #94a3b8; }
+    input::-moz-placeholder { color: #94a3b8; }
+    input:-ms-input-placeholder { color: #94a3b8; }
+  }
+
+  /* Borderless input styling */
+  .search-input--borderless.fui-Input,
+  .search-input--borderless.fui-Input:hover,
+  .search-input--borderless.fui-Input:focus-within {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background-color: transparent;
+  }
+  .search-input--borderless.fui-Input::after {
+    /* some Fluent inputs draw a focus/active outline via ::after */
+    content: none !important;
+  }
+
+  button.fui-Button {
+    min-width: 120px;
+    height: 44px;
+    border-radius: 14px;
+  }
+}
+
+
