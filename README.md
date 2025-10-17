@@ -19,7 +19,7 @@ Each top-level folder in this repo contains a working React application with exa
 
 ### State Management
 
-- **[shared-state-zustand](./shared-state-zustand/)** - State management using Zustand with a feature-driven architecture, demonstrating clean separation of concerns between components, stores, handlers, and services.
+- **[shared-state-zustand](./shared-state-zustand/)** - State management using Zustand with a feature-driven architecture, demonstrating clean separation of concerns between components, stores, and handlers.
 
 ## Getting Started
 
